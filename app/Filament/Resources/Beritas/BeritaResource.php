@@ -18,7 +18,17 @@ class BeritaResource extends Resource
 {
     protected static ?string $model = Berita::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    // 1. Nama di Sidebar
+    protected static ?string $navigationLabel = 'Berita';
+
+    // 2. Judul di halaman tabel (plural)
+    protected static ?string $pluralModelLabel = 'Daftar Berita & Artikel';
+
+    // 3. Nama tunggal (untuk tombol tambah, dll)
+    protected static ?string $modelLabel = 'Berita';
+
+    // 4. Icon yang lebih relevan (Newspaper)
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-newspaper';
 
     protected static ?string $recordTitleAttribute = 'berita';
 

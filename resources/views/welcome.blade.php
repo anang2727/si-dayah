@@ -50,46 +50,34 @@
         <div class="row g-5 align-items-center">
             <div class="col-lg-5">
                 <div class="sejarah-img-wrap">
-                    <img src="logo.png" alt="Logo Dayah Budi" />
+                    @if($profil && $profil->foto)
+                    <img src="{{ asset('storage/' . $profil->foto) }}" alt="{{ $profil->judul }}" style="width:100%; height:auto; border-radius:15px; object-fit:cover;" />
+                    @else
+                    <img src="{{ asset('logo.png') }}" alt="Logo Dayah Budi" />
+                    @endif
+
                     <div class="sejarah-img-year">Est. 1972</div>
                 </div>
             </div>
             <div class="col-lg-7">
                 <p class="section-label">Tentang Kami</p>
                 <div class="section-divider"></div>
-                <h2 class="fw-bold mb-4">Sejarah Dayah Budi</h2>
-                <p class="mb-4" style="color:var(--abu);line-height:1.85;">
-                    Dayah Budi atau <strong style="color:var(--teks);">Babul Ulum Diniyah Islamiyah (B.U.D.I)</strong> didirikan pada tahun 1972 oleh <strong style="color:var(--teks);">Tgk. H. Muhammad Budi Al-Khairi</strong>, seorang ulama karismatik yang memiliki visi besar untuk kemajuan pendidikan Islam di Aceh. Berlokasi di Tanjong Bungong, Pidie Jaya, lembaga ini berawal dari sebuah balai pengajian sederhana yang kini telah berkembang menjadi salah satu lembaga pendidikan Islam terkemuka di Aceh.
-                </p>
-                <p class="mb-5" style="color:var(--abu);line-height:1.85;">
-                    Di bawah naungan <strong style="color:var(--teks);">Yayasan Pendidikan Islam</strong>, Dayah Budi telah melahirkan ribuan alumni yang tersebar di seluruh penjuru Indonesia dan mancanegara, berkontribusi nyata di berbagai bidang kehidupan masyarakat, pemerintahan, dan keagamaan.
-                </p>
-                <div class="row g-2">
-                    <div class="col-12">
-                        <div class="timeline-item">
-                            <div class="timeline-year">1972</div>
-                            <p class="mb-0 small" style="color:var(--teks);">Pendirian balai pengajian oleh Tgk. H. Muhammad Budi Al-Khairi dengan 30 santri perdana di Tanjong Bungong.</p>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="timeline-item">
-                            <div class="timeline-year">1985</div>
-                            <p class="mb-0 small" style="color:var(--teks);">Resmi menjadi Dayah Modern B.U.D.I dengan kurikulum terpadu agama dan umum di bawah Yayasan Pendidikan Islam.</p>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="timeline-item">
-                            <div class="timeline-year">2003</div>
-                            <p class="mb-0 small" style="color:var(--teks);">Pembangunan gedung asrama dan masjid representatif, memperluas kapasitas santri hingga lebih dari 300 orang.</p>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="timeline-item">
-                            <div class="timeline-year">2020</div>
-                            <p class="mb-0 small" style="color:var(--teks);">Digitalisasi sistem informasi dan administrasi dayah untuk mendukung layanan santri dan wali santri secara modern.</p>
-                        </div>
-                    </div>
+
+                <h2 class="fw-bold mb-4">{{ $profil->judul ?? 'Sejarah Dayah Budi' }}</h2>
+
+                <div class="mb-4" style="color:var(--abu); line-height:1.85;">
+                    @if($profil)
+                    {!! $profil->deskripsi !!}
+                    @else
+                    <p>Data profil belum diisi di dashboard admin.</p>
+                    @endif
                 </div>
+
+                @if($profil)
+                <a href="#kontak" class="btn btn-success px-4 py-2" style="border-radius:8px; font-weight:600;">
+                    Hubungi Kami
+                </a>
+                @endif
             </div>
         </div>
     </div>
@@ -103,49 +91,26 @@
             <h2 class="fw-bold" style="color:var(--gelap);">Fasilitas Dayah</h2>
             <p style="color:var(--abu);max-width:500px;margin:10px auto 0;">Kami menyediakan fasilitas lengkap dan modern untuk mendukung proses belajar-mengajar yang optimal.</p>
         </div>
+
         <div class="row g-4">
+            @foreach($fasilitas as $item)
             <div class="col-md-6 col-lg-4">
-                <div class="fasilitas-card">
-                    <div class="fasilitas-icon"><i class="bi bi-book-fill"></i></div>
-                    <h5 class="fw-bold mb-2" style="color:var(--gelap);">Perpustakaan</h5>
-                    <p style="color:var(--abu);font-size:0.9rem;margin:0;">Koleksi lebih dari 15.000 judul buku islami, sains, dan pengetahuan umum yang bisa diakses seluruh santri.</p>
+                <div class="fasilitas-card h-100">
+                    <div class="fasilitas-icon" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                        {{-- Cek apakah kolom foto berisi nama icon --}}
+                        @if($item->foto)
+                        @svg($item->foto, 'w-6 h-6')
+                        @else
+                        <i class="bi bi-building"></i>
+                        @endif
+                    </div>
+                    <h5 class="fw-bold mb-2" style="color:var(--gelap);">{{ $item->nama_fasilitas }}</h5>
+                    <p style="color:var(--abu);font-size:0.9rem;margin:0;">
+                        {{ $item->deskripsi }}
+                    </p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="fasilitas-card">
-                    <div class="fasilitas-icon"><i class="bi bi-house-heart-fill"></i></div>
-                    <h5 class="fw-bold mb-2" style="color:var(--gelap);">Asrama Santri</h5>
-                    <p style="color:var(--abu);font-size:0.9rem;margin:0;">Asrama putra dan putri yang terpisah, bersih, nyaman, dan dilengkapi fasilitas sanitasi yang memadai.</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="fasilitas-card">
-                    <div class="fasilitas-icon"><i class="bi bi-wifi"></i></div>
-                    <h5 class="fw-bold mb-2" style="color:var(--gelap);">Lab Komputer & Internet</h5>
-                    <p style="color:var(--abu);font-size:0.9rem;margin:0;">Laboratorium komputer modern dengan akses internet terpantau untuk mendukung literasi digital santri.</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="fasilitas-card">
-                    <div class="fasilitas-icon"><i class="bi bi-building-fill-check"></i></div>
-                    <h5 class="fw-bold mb-2" style="color:var(--gelap);">Masjid Jami'</h5>
-                    <p style="color:var(--abu);font-size:0.9rem;margin:0;">Masjid berkapasitas 1.000 jamaah sebagai pusat ibadah, kajian ilmu, dan kegiatan keagamaan harian.</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="fasilitas-card">
-                    <div class="fasilitas-icon"><i class="bi bi-heart-pulse-fill"></i></div>
-                    <h5 class="fw-bold mb-2" style="color:var(--gelap);">Klinik Kesehatan</h5>
-                    <p style="color:var(--abu);font-size:0.9rem;margin:0;">Klinik dengan tenaga medis profesional siap melayani kebutuhan kesehatan seluruh warga dayah.</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="fasilitas-card">
-                    <div class="fasilitas-icon"><i class="bi bi-trophy-fill"></i></div>
-                    <h5 class="fw-bold mb-2" style="color:var(--gelap);">Lapangan Olahraga</h5>
-                    <p style="color:var(--abu);font-size:0.9rem;margin:0;">Fasilitas olahraga lengkap meliputi lapangan futsal, voli, badminton, dan area jogging track.</p>
-                </div>
-            </div>
+            @endforeach
         </div>
     </div>
 </section>
@@ -220,66 +185,35 @@
             <div class="col-lg-4">
                 <div class="pengumuman-side text-white">
                     <i class="bi bi-megaphone-fill mb-3" style="font-size:2.5rem;opacity:0.8;"></i>
-                    <h4 class="fw-bold text-white mb-3">Tetap Update dengan Informasi Dayah</h4>
-                    <p style="color:rgba(255,255,255,0.75);line-height:1.8;font-size:0.92rem;">Semua pengumuman resmi terkait jadwal ujian, penerimaan santri baru, libur, dan kegiatan dayah dapat ditemukan di sini.</p>
+                    <h4 class="fw-bold text-white mb-3">Informasi Akademik & Kegiatan</h4>
+                    <p style="color:rgba(255,255,255,0.75);line-height:1.8;font-size:0.92rem;">Dapatkan informasi terbaru mengenai jadwal, kebijakan, dan berita penting lainnya langsung dari sistem informasi Dayah Budi.</p>
                     <a href="#" class="btn mt-4 d-inline-flex align-items-center gap-2" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3);padding:10px 22px;border-radius:8px;font-weight:600;font-size:0.88rem;">
                         Semua Pengumuman <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
             </div>
             <div class="col-lg-8">
-                <div class="pengumuman-item">
+                @forelse($pengumumans as $item)
+                <div class="pengumuman-item @if($loop->last) mb-0 @endif">
                     <div class="d-flex justify-content-between align-items-start gap-2">
-                        <h6 class="fw-bold">Jadwal Ujian Akhir Semester Ganjil 2024/2025</h6>
-                        <span class="pengumuman-badge">22 Apr</span>
+                        <h6 class="fw-bold">{{ $item->judul }}</h6>
+                        <span class="pengumuman-badge">
+                            {{ \Carbon\Carbon::parse($item->tanggal_tampil)->format('d M') }}
+                        </span>
                     </div>
-                    <p>Ujian akhir semester dilaksanakan mulai 5–15 Mei 2025. Santri wajib hadir 15 menit sebelum ujian dimulai.</p>
+                    <p>{{ $item->isi_pengumuman }}</p>
                 </div>
-                <div class="pengumuman-item">
-                    <div class="d-flex justify-content-between align-items-start gap-2">
-                        <h6 class="fw-bold">Penerimaan Santri Baru Tahun Ajaran 2025/2026</h6>
-                        <span class="pengumuman-badge">18 Apr</span>
-                    </div>
-                    <p>Pendaftaran santri baru dibuka mulai 1 Mei 2025. Kuota terbatas. Segera lengkapi berkas pendaftaran.</p>
+                @empty
+                <div class="text-center p-5 bg-light" style="border-radius:12px; border: 2px dashed #ddd;">
+                    <i class="bi bi-info-circle text-muted" style="font-size: 2rem;"></i>
+                    <p class="mt-2 text-muted">Belum ada pengumuman aktif saat ini.</p>
                 </div>
-                <div class="pengumuman-item">
-                    <div class="d-flex justify-content-between align-items-start gap-2">
-                        <h6 class="fw-bold">Libur Hari Raya Idul Fitri 1446 H</h6>
-                        <span class="pengumuman-badge">10 Apr</span>
-                    </div>
-                    <p>Kegiatan belajar mengajar libur mulai 28 Maret s.d. 7 April 2025. Aktivitas dimulai kembali 8 April 2025.</p>
-                </div>
-                <div class="pengumuman-item" style="margin-bottom:0;">
-                    <div class="d-flex justify-content-between align-items-start gap-2">
-                        <h6 class="fw-bold">Pembayaran SPP Bulan Mei 2025</h6>
-                        <span class="pengumuman-badge">5 Apr</span>
-                    </div>
-                    <p>Batas akhir pembayaran SPP bulan Mei adalah tanggal 10 Mei 2025. Harap selesaikan sebelum batas waktu.</p>
-                </div>
+                @endforelse
             </div>
         </div>
     </div>
 </section>
 
-<section class="cta-section" id="kontak">
-    <div class="container">
-        <div class="cta-box text-white position-relative" style="z-index:1;">
-            <p class="section-label mb-2" style="color:rgba(255,255,255,0.7);">Bergabunglah Bersama Kami</p>
-            <h2 class="fw-bold text-white mb-3">Daftarkan Putra-Putri Anda</h2>
-            <p class="mb-4" style="color:rgba(255,255,255,0.8);max-width:460px;margin:0 auto 28px;">
-                Investasi terbaik untuk masa depan adalah pendidikan yang berlandaskan iman dan taqwa. Dayah Budi siap membimbing generasi terbaik.
-            </p>
-            <div class="d-flex justify-content-center gap-3 flex-wrap">
-                <a href="#" class="btn" style="background:#fff;color:var(--hijau);font-weight:700;padding:12px 32px;border-radius:8px;">
-                    <i class="bi bi-person-plus-fill me-2"></i>Daftar Sekarang
-                </a>
-                <a href="https://wa.me/6281234567890" target="_blank" class="btn" style="border:1.5px solid rgba(255,255,255,0.5);color:#fff;padding:12px 32px;border-radius:8px;">
-                    <i class="bi bi-whatsapp me-2"></i>Hubungi via WhatsApp
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
 
 <a href="#beranda" class="back-top" title="Kembali ke atas"><i class="bi bi-arrow-up"></i></a>
 

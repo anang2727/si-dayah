@@ -20,8 +20,18 @@ class ProfilResource extends Resource
 {
     protected static ?string $model = Profil::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    // 1. Nama di Sidebar
+    protected static ?string $navigationLabel = 'Profil Dayah';
 
+    // 2. Judul di halaman tabel
+    protected static ?string $pluralModelLabel = 'Informasi Profil & Sejarah';
+
+    // 3. Nama tunggal
+    protected static ?string $modelLabel = 'Profil';
+
+    // 4. Icon yang relevan (Identification atau Information Circle)
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-identification';
+    
     protected static ?string $recordTitleAttribute = 'profil';
 
     public static function form(Schema $schema): Schema

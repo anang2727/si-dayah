@@ -18,10 +18,16 @@ class PengumumanResource extends Resource
 {
     protected static ?string $model = Pengumuman::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-megaphone';
 
     protected static ?string $recordTitleAttribute = 'pengumuman';
+    protected static ?string $navigationLabel = 'Pengumuman';
 
+    // 2. Mengubah judul di halaman Tabel (Heading Utama)
+    protected static ?string $pluralModelLabel = 'Daftar Pengumuman Resmi';
+
+    // 3. Mengubah label saat membuat/mengedit satu record
+    protected static ?string $modelLabel = 'Pengumuman';
     public static function form(Schema $schema): Schema
     {
         return PengumumanForm::configure($schema);

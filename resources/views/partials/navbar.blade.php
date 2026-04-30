@@ -110,9 +110,6 @@
                    <a href="/admin/login" class="btn-login-guru">
                        <i class="bi bi-shield-lock-fill me-1"></i> Admin
                    </a>
-                   <a href="/guru/login" class="btn-login-admin">
-                       <i class="bi bi-person-badge-fill me-1"></i> Login Guru
-                   </a>
                </div>
            </div>
        </div>

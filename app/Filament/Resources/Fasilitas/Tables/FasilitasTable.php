@@ -16,6 +16,8 @@ class FasilitasTable
             ->columns([
                 TextColumn::make('nama_fasilitas')
                     ->searchable(),
+                TextColumn::make('deskripsi')
+                    ->searchable(),
                 TextColumn::make('foto')
                     ->searchable(),
                 TextColumn::make('created_at')

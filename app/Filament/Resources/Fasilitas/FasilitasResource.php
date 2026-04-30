@@ -18,8 +18,16 @@ class FasilitasResource extends Resource
 {
     protected static ?string $model = Fasilitas::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?string $navigationLabel = 'Fasilitas';
 
+    // 2. Judul di halaman tabel
+    protected static ?string $pluralModelLabel = 'Sarana & Prasarana Dayah';
+
+    // 3. Nama tunggal
+    protected static ?string $modelLabel = 'Fasilitas';
+
+    // 4. Icon yang relevan (Building Office atau Home Modern)
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-building-office-2';
     protected static ?string $recordTitleAttribute = 'fasilitas';
 
     public static function form(Schema $schema): Schema

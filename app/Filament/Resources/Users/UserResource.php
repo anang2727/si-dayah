@@ -21,8 +21,17 @@ class UserResource extends Resource
 {
     protected static ?string $model = User::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?string $navigationLabel = 'Manajemen User';
 
+    // 2. Judul di halaman tabel
+    protected static ?string $pluralModelLabel = 'Pengguna Sistem';
+
+    // 3. Nama tunggal
+    protected static ?string $modelLabel = 'User';
+
+    // 4. Icon yang relevan (Users atau User Group)
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-users';
+    
     protected static ?string $recordTitleAttribute = 'user';
 
     public static function form(Schema $schema): Schema
